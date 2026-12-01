@@ -1,0 +1,4 @@
+D:\Файли\Наставництво\Library_1\Library_1\obj\Debug\net10.0\Library_1.GeneratedMSBuildEditorConfig.editorconfig
+D:\Файли\Наставництво\Library_1\Library_1\obj\Debug\net10.0\Library_1.AssemblyInfoInputs.cache
+D:\Файли\Наставництво\Library_1\Library_1\obj\Debug\net10.0\Library_1.AssemblyInfo.cs
+D:\Файли\Наставництво\Library_1\Library_1\obj\Debug\net10.0\Library_1.csproj.CoreCompileInputs.cache
