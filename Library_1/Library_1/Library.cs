@@ -1,111 +1,92 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Linq;
 
 namespace Library_1
 {
-    internal class Library
+    public  class Library
     {
         private List<Book> books;
-        private int _nextBookId = 1;
         public Library()
         {
             books = new List<Book>();
         }
-        public void AddbookWithId(Book book)
+        public void AddBook(Book book)
         {
-            book.Id = _nextBookId++;
+            book.Id = books.Any() ? books.Max(b => b.Id) + 1 : 1;
             books.Add(book);
-            Console.WriteLine($"Books added successfully: {book.Title} - {book.Author} - {book.Year} ");
         }
-        public void DisplayBooks()
+        public IReadOnlyList<Book> GetAllBooks()
         {
-            Console.WriteLine("== Library Books ==");
-            foreach (var book in books)
-            {
-                book.DisplayInfo();
-            }
+            return books.ToList();
         }
-        public void TakeBook(string title)
+        public IReadOnlyList<Book> GetAvailableBooks()
+        {
+            return books.Where(b => b.Status == Book.BookStatus.Available).ToList();
+        }
+        public TakeResult TakeBook(string title)
         {
             var book = books.FirstOrDefault(b => b.Title == title);
-            if (book != null && book.IsAvailable)
+            if (book != null && book.Status == Book.BookStatus.Available)
             {
-                book.IsAvailable = false;
-                Console.WriteLine($"You have taken the book: {book.Title}");
+                book.Status = Book.BookStatus.Taken;
+                return TakeResult.Success;
             }
-            else if (book != null && !book.IsAvailable)
+            else if (book != null && book.Status == Book.BookStatus.Taken)
             {
-                Console.WriteLine($"The book '{book.Title}' is currently not available.");
+                return TakeResult.NotAvailable;
             }
             else
             {
-                Console.WriteLine($"The book '{title}' does not exist in the library.");
+                return TakeResult.NotFound;
             }
         }
-        public void ReturnBook(string title)
+        public TakeResult ReturnBook(string title)
         {
             var book = books.FirstOrDefault(b => b.Title == title);
-            if (book != null && !book.IsAvailable)
+            if (book != null && book.Status == Book.BookStatus.Taken)
             {
-                book.IsAvailable = true;
-                Console.WriteLine($"You have returned the book: {book.Title}");
+                book.Status = Book.BookStatus.Available;
+                return TakeResult.Success;
             }
-            else if (book != null && book.IsAvailable)
+            else if (book != null && book.Status == Book.BookStatus.Available)
             {
-                Console.WriteLine($"The book '{book.Title}' was not taken out.");
+                return TakeResult.NotAvailable;
             }
             else
             {
-                Console.WriteLine($"The book '{title}' does not exist in the library.");
+                return TakeResult.NotFound;
             }
         }
-        public void DeleteBook(int id)
+        public DeleteResult DeleteBook(int id)
         {
             var book = books.FirstOrDefault(b => b.Id == id);
             if (book != null)
             {
                 books.Remove(book);
-                Console.WriteLine($"Book with ID {id} has been deleted.");
+                return DeleteResult.Success;
             }
             else
             {
-                Console.WriteLine($"No book found with ID {id}.");
+                return DeleteResult.NotFound;
+            }
+        }
+        public List<Book> SearchBooksByAuthor(string author)
+        {
+            return books.Where(b => b.Author.Equals(author, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+        public enum TakeResult
+        {
+            Success,
+            NotAvailable,
+            NotFound
+        }
+        public enum DeleteResult
+        {
+            Success,
+            NotFound
+        }
 
-            }
-        }
-        public void DisplayAvailableBooks()
-        {
-            var availableBooks = books.Where(b => b.IsAvailable).ToList();
-            if (availableBooks.Count > 0)
-            {
-                Console.WriteLine("=== Available Books ===");
-                foreach (var book in availableBooks)
-                {
-                    book.DisplayInfo();
-                }
-            }
-            else
-            {
-                Console.WriteLine("No books are currently available.");
-            }
-        }
-        public void SearchByAuthor(string author)
-        {
-            var booksByAuthor = books.Where(b => b.Author.Equals(author, StringComparison.OrdinalIgnoreCase)).ToList();
-            if (booksByAuthor.Count > 0)
-            {
-                Console.WriteLine($"=== Books by {author} ===");
-                foreach (var book in booksByAuthor)
-                {
-                    book.DisplayInfo();
-                }
-            }
-            else
-            {
-                Console.WriteLine($"No books found by the author '{author}'.");
-            }
-        }
     }
-} 
-
+}

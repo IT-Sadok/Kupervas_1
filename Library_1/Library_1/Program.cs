@@ -23,11 +23,33 @@ class Program
             switch (choice)
             {
                 case "1":
-                    library.DisplayBooks();
+                    var allBooks = library.GetAllBooks();
+                    if (allBooks.Count > 0)
+                    {
+                        foreach (var book in allBooks)
+                        {
+                            Console.WriteLine(book);
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("No books are currently available.");
+                    }
                     break;
 
                 case "2":
-                    library.DisplayAvailableBooks();
+                    var availableBooks = library.GetAvailableBooks();
+                    if (availableBooks.Count > 0)
+                    {
+                        foreach (var book in availableBooks)
+                        {
+                            Console.WriteLine(book);
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("No books are currently available.");
+                    }
                     break;
 
                 case "3":
@@ -38,7 +60,8 @@ class Program
                     Console.WriteLine("Year: ");
                     if (int.TryParse(Console.ReadLine(), out int year))
                     {
-                        library.AddbookWithId(new Book(title, author, year, true));
+                        library.AddBook(new Book(title, author, year));
+                        Console.WriteLine($"Books added successfully");
                     }
                     else
                     {
@@ -47,20 +70,53 @@ class Program
                     break;
 
                 case "4":
-                    Console.WriteLine("Which book? (enter title)");
-                    library.TakeBook(Console.ReadLine());
+                    Console.WriteLine("Type name of the book you want to take:");
+                    var result = library.TakeBook(Console.ReadLine());
+                    switch (result)
+                    {
+                        case Library.TakeResult.Success:
+                            Console.WriteLine("Book taken successfully.");
+                            break;
+                        case Library.TakeResult.NotAvailable:
+                            Console.WriteLine("The book is not available.");
+                            break;
+                        case Library.TakeResult.NotFound:
+                            Console.WriteLine("The book was not found.");
+                            break;
+                    }
                     break;
 
                 case "5":
-                    Console.WriteLine("Which book? (enter title)");
-                    library.ReturnBook(Console.ReadLine());
+                    Console.WriteLine("Type name of the book you want to return:");
+                    var returnResult = library.ReturnBook(Console.ReadLine());
+                    switch (returnResult)
+                    {
+                        case Library.TakeResult.Success:
+                            Console.WriteLine("Book returned successfully.");
+                            break;
+                        case Library.TakeResult.NotAvailable:
+                            Console.WriteLine("The book is not available.");
+                            break;
+                        case Library.TakeResult.NotFound:
+                            Console.WriteLine("The book was not found.");
+                            break;
+                    }
                     break;
 
                 case "6":
                     Console.WriteLine("Which book do you want to delete? (enter ID)");
-                    if (int.TryParse(Console.ReadLine(), out int id))
+                    if (int.TryParse(Console.ReadLine(), out int deleteId))
                     {
-                        library.DeleteBook(id);
+                        var deleteResult = library.DeleteBook(deleteId);
+                        switch (deleteResult)
+                        {
+                            case Library.DeleteResult.Success:
+                                Console.WriteLine("Book deleted successfully.");
+                                break;
+                            case Library.DeleteResult.NotFound:
+                                Console.WriteLine("The book was not found.");
+                                break;
+                        }
                     }
                     else
                     {
@@ -70,7 +126,19 @@ class Program
 
                 case "7":
                     Console.WriteLine("Which author do you want to search for?");
-                    library.SearchByAuthor(Console.ReadLine());
+                    var searchAuthor = Console.ReadLine();
+                    var booksByAuthor = library.SearchBooksByAuthor(searchAuthor);
+                    if (booksByAuthor.Count > 0)
+                    {
+                        foreach (var book in booksByAuthor)
+                        {
+                            Console.WriteLine(book);
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine($"No books found by author: {searchAuthor}");
+                    }
                     break;
 
                 case "0":
@@ -80,6 +148,7 @@ class Program
                 default:
                     Console.WriteLine("Unknown option. Please choose from the menu.");
                     break;
+
             }
         }
     }
