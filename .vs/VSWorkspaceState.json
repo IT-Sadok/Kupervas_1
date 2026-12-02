@@ -2,8 +2,9 @@
   "ExpandedNodes": [
     "",
     "\\Library_1",
-    "\\Library_1\\Library_1"
+    "\\Library_1\\Library_1",
+    "\\Library_1\\Library_1\\Library"
   ],
-  "SelectedNode": "\\Library_1\\Library_1\\Library.slnx",
+  "SelectedNode": "\\Library_1\\Library_1\\Library",
   "PreviewInSolutionExplorer": false
 }

@@ -1,0 +1,177 @@
+﻿namespace Library_1;
+
+public class LibraryConsoleUI : ILibraryUI
+{
+    private readonly ILibrary _library;
+
+    public LibraryConsoleUI(ILibrary library)
+    {
+        _library = library;
+    }
+
+    public void Run()
+    {
+        while (true)
+        {
+            ShowMenu();
+            string choice = Console.ReadLine();
+
+            switch (choice)
+            {
+                case "1":
+                    ShowBooks(_library.GetAllBooks());
+                    break;
+                case "2":
+                    ShowBooks(_library.GetAvailableBooks());
+                    break;
+                case "3":
+                    AddBook();
+                    break;
+                case "4":
+                    TakeBook();
+                    break;
+                case "5":
+                    ReturnBook();
+                    break;
+                case "6":
+                    DeleteBook();
+                    break;
+                case "7":
+                    SearchByAuthor();
+                    break;
+                case "0":
+                    Console.WriteLine("Bye!");
+                    return;
+
+                default:
+                    Console.WriteLine("Invalid choice. Please try again.");
+                    break;
+            }
+        }
+    }
+}
+
+private void ShowMenu()
+    {
+        Console.WriteLine("===== LIBRARY =====");
+        Console.WriteLine("1. Show all books");
+        Console.WriteLine("2. Show available books");
+        Console.WriteLine("3. Add book");
+        Console.WriteLine("4. Take book");
+        Console.WriteLine("5. Return book");
+        Console.WriteLine("6. Delete book");
+        Console.WriteLine("7. Search by author");
+        Console.WriteLine("0. Exit");
+        Console.Write("Your Choice: ");
+    }
+
+    private static void ShowBooks(IReadOnlyList<Book> books)
+    {
+        if (books.Count > 0)
+        {
+            foreach (var book in books)
+            {
+                Console.WriteLine(book);
+            }
+        }
+        else
+        {
+            Console.WriteLine("No books are currently available.");
+        }
+    }
+
+    private void AddBook()
+    {
+        Console.WriteLine("Name: ");
+        string title = Console.ReadLine();
+        Console.WriteLine("Author: ");
+        string author = Console.ReadLine();
+        Console.WriteLine("Year: ");
+        if (int.TryParse(Console.ReadLine(), out int year))
+        {
+            _library.AddBook(new Book(title, author, year));
+            Console.WriteLine($"Books added successfully");
+        }
+        else
+        {
+            Console.WriteLine("Invalid year. Please enter a valid integer.");
+        }
+    }
+
+    private void TakeBook()
+    {
+        Console.WriteLine("Type name of the book you want to take:");
+        var result = _library.TakeBook(Console.ReadLine());
+        switch (result)
+        {
+            case OperationResult.Success:
+                Console.WriteLine("Book taken successfully.");
+                break;
+            case OperationResult.NotAvailable:
+                Console.WriteLine("The book is not available.");
+                break;
+            case OperationResult.NotFound:
+                Console.WriteLine("The book was not found.");
+                break;
+        }
+    }
+    
+    private void ReturnBook() 
+    {
+        Console.WriteLine("Type name of the book you want to return:");
+        var returnResult = _library.ReturnBook(Console.ReadLine());
+        switch (returnResult)
+        {
+            case OperationResult.Success:
+                Console.WriteLine("Book returned successfully.");
+                break;
+            case OperationResult.NotAvailable:
+                Console.WriteLine("The book is not available.");
+                break;
+            case OperationResult.NotFound:
+                Console.WriteLine("The book was not found.");
+                break;
+        }
+    }
+
+    private void DeleteBook()
+    {
+        Console.WriteLine("Which book do you want to delete? (enter ID)");
+        if (int.TryParse(Console.ReadLine(), out int deleteId))
+        {
+            var deleteResult = _library.DeleteBook(deleteId);
+            switch (deleteResult)
+            {
+                case OperationResult.Success:
+                    Console.WriteLine("Book deleted successfully.");
+                    break;
+                case OperationResult.NotFound:
+                    Console.WriteLine("The book was not found.");
+                    break;
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid ID. Please enter a valid integer.");
+        }
+    }
+
+    private void SearchByAuthor()
+    {
+        Console.WriteLine("Which author do you want to search for?");
+        string searchAuthor = Console.ReadLine();
+        var booksByAuthor = _library.SearchBooksByAuthor(searchAuthor);
+        if (booksByAuthor.Count > 0)
+        {
+            foreach (var book in booksByAuthor)
+            {
+                Console.WriteLine(book);
+            }
+        }
+        else
+        {
+            Console.WriteLine($"No books found by author: {searchAuthor}");
+        }
+        ShowBooks(booksByAuthor);
+    }
+}
