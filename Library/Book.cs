@@ -12,6 +12,11 @@ public class Book
     public BookStatus Status { get; set; }
     public Book(string title, string author, int year)
     {
+        if (string.IsNullOrWhiteSpace(title))
+            throw new ArgumentException("Title cannot be empty.");
+
+        if (string.IsNullOrWhiteSpace(author))
+            throw new ArgumentException("Author cannot be empty.");
         Title = title;
         Author = author;
         Year = year;

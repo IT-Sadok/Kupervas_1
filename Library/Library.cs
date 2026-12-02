@@ -16,17 +16,11 @@ public class Library : ILibrary
     }
 
 
-    public void Save()
-    {
-        _repository.Save(books);
-    }
-
-
     public void AddBook(Book book)
     {
         book.Id = books.Any() ? books.Max(b => b.Id) + 1 : 1;
         books.Add(book);
-        Save();
+        _repository.Save(books);
     }
 
 
@@ -67,7 +61,7 @@ public class Library : ILibrary
         if (book != null && book.Status == BookStatus.Taken)
         {
             book.Status = BookStatus.Available;
-            Save();
+            _repository.Save(books);
             return OperationResult.Success;
         }
         else if (book != null && book.Status == BookStatus.Available)
@@ -87,7 +81,7 @@ public class Library : ILibrary
         if (book != null)
         {
             books.Remove(book);
-            Save();
+            _repository.Save(books);
             return OperationResult.Success;
         }
         else

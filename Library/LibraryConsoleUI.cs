@@ -89,8 +89,15 @@ public class LibraryConsoleUI : ILibraryUI
 
         if (int.TryParse(Console.ReadLine(), out int year))
         {
-            _library.AddBook(new Book(title, author, year));
-            Console.WriteLine("Book added successfully.");
+            try
+            {
+                _library.AddBook(new Book(title, author, year));
+                Console.WriteLine("Book added successfully.");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
         }
         else
         {
@@ -101,7 +108,15 @@ public class LibraryConsoleUI : ILibraryUI
     private void TakeBook()
     {
         Console.WriteLine("Type name of the book you want to take:");
-        var result = _library.TakeBook(Console.ReadLine());
+        string title = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            Console.WriteLine("Title cannot be empty.");
+            return;
+        }
+        var result = _library.TakeBook(title);
+
 
         switch (result)
         {
@@ -120,7 +135,14 @@ public class LibraryConsoleUI : ILibraryUI
     private void ReturnBook()
     {
         Console.WriteLine("Type name of the book you want to return:");
-        var result = _library.ReturnBook(Console.ReadLine());
+        string title = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            Console.WriteLine("Title cannot be empty.");
+            return;
+        }
+        var result = _library.ReturnBook(title);
 
         switch (result)
         {
