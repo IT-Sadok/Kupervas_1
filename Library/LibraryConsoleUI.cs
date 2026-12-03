@@ -83,21 +83,23 @@ public class LibraryConsoleUI : ILibraryUI
     {
         Console.WriteLine("Name: ");
         string title = Console.ReadLine();
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            Console.WriteLine("Title cannot be empty.");
+            return;
+        }
         Console.WriteLine("Author: ");
         string author = Console.ReadLine();
+        if (string.IsNullOrWhiteSpace(author))
+        {
+            Console.WriteLine("Author cannot be empty.");
+            return;
+        }
         Console.WriteLine("Year: ");
-
         if (int.TryParse(Console.ReadLine(), out int year))
         {
-            try
-            {
-                _library.AddBook(new Book(title, author, year));
-                Console.WriteLine("Book added successfully.");
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
+            _library.AddBook(new Book(title, author, year));
+            Console.WriteLine("Book added successfully.");
         }
         else
         {
