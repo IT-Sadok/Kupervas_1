@@ -9,4 +9,6 @@ public interface ILibrary
     OperationResult ReturnBook(string title);
     OperationResult DeleteBook(int id);
     IReadOnlyList<Book> SearchBooksByAuthor(string author);
+    OperationResult EditBook(int id, string title, string author, int year);
+
 }

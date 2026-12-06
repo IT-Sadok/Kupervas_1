@@ -1,4 +1,6 @@
 ﻿
+using System.ComponentModel.DataAnnotations;
+
 namespace Library_1;
 
 public class LibraryConsoleUI : ILibraryUI
@@ -40,6 +42,9 @@ public class LibraryConsoleUI : ILibraryUI
                 case "7":
                     SearchByAuthor();
                     break;
+                case "8":
+                    EditBook();
+                    break;
                 case "0":
                     Console.WriteLine("Bye!");
                     return;
@@ -60,6 +65,7 @@ public class LibraryConsoleUI : ILibraryUI
         Console.WriteLine("5. Return book");
         Console.WriteLine("6. Delete book");
         Console.WriteLine("7. Search by author");
+        Console.WriteLine("8. Edit book");
         Console.WriteLine("0. Exit");
         Console.Write("Your Choice: ");
     }
@@ -197,6 +203,39 @@ public class LibraryConsoleUI : ILibraryUI
         else
         {
             Console.WriteLine($"No books found by author: {author}");
+        }
+    }
+    private void EditBook()
+    {
+        Console.WriteLine("Enter the ID of the book you want to edit:");
+        if (!int.TryParse(Console.ReadLine(), out int id))
+        {
+            Console.WriteLine("Invalid ID. Please enter a valid integer.");
+            return;
+        }
+
+        Console.WriteLine("Enter the new title:");
+        string title = Console.ReadLine();
+        Console.WriteLine("Enter the new author:");
+        string author = Console.ReadLine();
+
+        Console.WriteLine("Enter the new year:");
+        if (!int.TryParse(Console.ReadLine(), out int year))
+        {
+            Console.WriteLine("Invalid year. Please enter a valid integer.");
+            return;
+        }
+
+        var result = _library.EditBook(id, title, author, year);
+
+        switch (result)
+        {
+            case OperationResult.Success:
+                Console.WriteLine("Book edited successfully.");
+                break;
+            case OperationResult.NotFound:
+                Console.WriteLine("The book was not found.");
+                break;
         }
     }
 }

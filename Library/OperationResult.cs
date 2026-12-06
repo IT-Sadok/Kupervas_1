@@ -4,5 +4,6 @@ public enum OperationResult
 {
     Success,
     NotAvailable,
-    NotFound
+    NotFound,
+    Invalid
 }
