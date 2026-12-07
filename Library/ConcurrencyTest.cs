@@ -11,10 +11,15 @@ public  class ConcurrencyTest
     {
         Console.WriteLine("Running concurrency test...");
 
+
         var tasks = Enumerable.Range(1, 100).Select(i => Task.Run(() => library.EditBook(1, $"Book_ {i}", "Test Author", 2023)));
         OperationResult[] results = await Task.WhenAll(tasks);
+
+
         int successful = results.Count(r => r == OperationResult.Success);
         int failed = results.Count(r => r != OperationResult.Success);
+
+
         Console.WriteLine("All tasks completed.");
         Console.WriteLine($"Successful edits: {successful}");
         Console.WriteLine($"Failed edits: {failed}");

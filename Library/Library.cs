@@ -29,19 +29,13 @@ public class Library : ILibrary
 
     public IReadOnlyList<Book> GetAllBooks()
     {
-        lock(_lock)
-        {
-            return books.ToList();
-        }
+        return books.ToList();
     }
 
 
     public IReadOnlyList<Book> GetAvailableBooks()
     {
-        lock(_lock)
-        {
-            return books.Where(b => b.Status == BookStatus.Available).ToList();
-        }
+        return books.Where(b => b.Status == BookStatus.Available).ToList();
     }
 
 
@@ -54,6 +48,7 @@ public class Library : ILibrary
             if (book != null && book.Status == BookStatus.Available)
             {
                 book.Status = BookStatus.Taken;
+                _repository.Save(books);
                 return OperationResult.Success;
             }
             else if (book != null && book.Status == BookStatus.Taken)
@@ -108,13 +103,9 @@ public class Library : ILibrary
             }
         }
     }
-
     public IReadOnlyList<Book> SearchBooksByAuthor(string author)
     {
-        lock(_lock)
-        {
-            return books.Where(b => b.Author.Equals(author, StringComparison.OrdinalIgnoreCase)).ToList();
-        }
+        return books.Where(b => b.Author.Equals(author, StringComparison.OrdinalIgnoreCase)).ToList();
     }
     public OperationResult EditBook( int id, string title, string author, int year)
     {
