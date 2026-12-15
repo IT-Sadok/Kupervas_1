@@ -1,9 +1,11 @@
-﻿using ClinicHub.Infrastructure;
+﻿using ClinicHub.Application;
+using ClinicHub.Infrastructure;
 using ClinicHub.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("Connection string 'Default' is not configured."));
