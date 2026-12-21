@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClinicHub.Application/ClinicHub.Application.csproj" />
+    <Project Path="src/ClinicHub.Domain/ClinicHub.Domain.csproj" />
+    <Project Path="src/ClinicHub.Infrastructure/ClinicHub.Infrastructure.csproj" />
+    <Project Path="src/ClinicHub.WebApi/ClinicHub.WebApi.csproj" />
+  </Folder>
+</Solution>
