@@ -8,7 +8,7 @@
       POSTGRES_PASSWORD: clinichub_dev_password
       POSTGRES_DB: clinichub
     ports:
-      - "5432:5432"
+      - "15432:5432"
     volumes:
       - clinichub-pgdata:/var/lib/postgresql/data
 
