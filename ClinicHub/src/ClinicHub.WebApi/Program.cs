@@ -1,4 +1,6 @@
 ﻿using ClinicHub.Application;
+using ClinicHub.Application.Abstractions.Messaging;
+using ClinicHub.Application.Clinics.CreateClinic;
 using ClinicHub.Infrastructure;
 using ClinicHub.Infrastructure.Persistence;
 
@@ -21,5 +23,13 @@ app.MapGet("/health/db", async (ClinicHubDbContext db) =>
     await db.Database.CanConnectAsync()
         ? Results.Ok("Database connection OK")
         : Results.Problem("Cannot connect to database"));
+
+
+app.MapPost("/clinics", async (CreateClinicCommand command, IMediator mediator, CancellationToken cancellationToken) =>
+{
+    var id = await mediator.SendCommand<CreateClinicCommand, Guid>(command, cancellationToken);
+    return Results.Created($"/clinics/{id}", id);
+});
+
 
 app.Run();

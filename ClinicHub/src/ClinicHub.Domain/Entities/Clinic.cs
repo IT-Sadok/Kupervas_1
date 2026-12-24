@@ -2,6 +2,19 @@
 
 public class Clinic
 {
+    public Clinic(string name, string address, string phoneNumber, string email)
+    {
+        Id = Guid.NewGuid();
+        Name = name;
+        Address = address;
+        PhoneNumber = phoneNumber;
+        Email = email;
+    }
+
+    private Clinic()
+    {
+    }
+
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
