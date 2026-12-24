@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# local settings
+src/ClinicHub.WebApi/appsettings.json
+
 # User-specific files
 *.rsuser
 *.suo
