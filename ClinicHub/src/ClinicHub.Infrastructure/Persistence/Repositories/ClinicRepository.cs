@@ -2,14 +2,12 @@
 using System;
 using ClinicHub.Application.Abstractions.Persistence;
 
-namespace ClinicHub.Infrastructure.Persistence.Repositories
+namespace ClinicHub.Infrastructure.Persistence.Repositories;
+
+internal sealed class ClinicRepository(ClinicHubDbContext dbContext) : IClinicRepository
 {
-    internal sealed class ClinicRepository (ClinicHubDbContext dbContext) : IClinicRepository
+    public async Task AddAsync(Clinic clinic, CancellationToken cancellationToken)
     {
-        public async Task AddAsync(Clinic clinic, CancellationToken cancellationToken)
-        {
-            dbContext.Clinics.Add(clinic);
-            await dbContext.SaveChangesAsync(cancellationToken);
-        }
+        await dbContext.Clinics.AddAsync(clinic, cancellationToken);
     }
 }

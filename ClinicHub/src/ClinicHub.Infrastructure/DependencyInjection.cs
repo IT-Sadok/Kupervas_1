@@ -13,7 +13,10 @@ public static class DependencyInjection
 
         services.AddScoped<IClinicRepository, ClinicRepository>();
 
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+
         services.AddDbContext<ClinicHubDbContext>(options => options.UseNpgsql(connectionString));
         return services;
+
     }
 }

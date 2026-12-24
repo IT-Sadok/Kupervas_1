@@ -1,10 +1,10 @@
 ﻿using ClinicHub.Domain.Entities;
 using System;
 
-namespace ClinicHub.Application.Abstractions.Persistence
+namespace ClinicHub.Application.Abstractions.Persistence;
+
+public interface IClinicRepository
 {
-    public interface IClinicRepository
-    {
-        Task AddAsync(Clinic clinic, CancellationToken cancellationToken);
-    }
+    Task AddAsync(Clinic clinic, CancellationToken cancellationToken);
 }
+
