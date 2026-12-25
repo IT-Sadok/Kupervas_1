@@ -21,4 +21,16 @@ public class Clinic
     public string PhoneNumber { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
     public bool IsActive { get; set; } = true;
+
+    public void Update(string name, string address, string phoneNumber, string email)
+    {
+        Name = name;
+        Address = address;
+        PhoneNumber = phoneNumber;
+        Email = email;
+    }
+    public void Deactivate()
+    {
+        IsActive = false;
+    }
 }
